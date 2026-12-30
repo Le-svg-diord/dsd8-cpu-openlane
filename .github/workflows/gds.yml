@@ -1,0 +1,25 @@
+name: OpenLane GDSII
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  openlane:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run OpenLane (sky130)
+        uses: efabless/openlane-action@main
+        with:
+          design_dir: openlane/dsd8_top
+          pdk_version: latest
+      - name: Upload GDS and reports
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dsd8_top-gds
+          path: |
+            openlane/dsd8_top/runs/**/results/final/gds/*.gds
+            openlane/dsd8_top/runs/**/results/final/metrics.json
+            openlane/dsd8_top/runs/**/reports/**
