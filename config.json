@@ -1,0 +1,12 @@
+{
+  "DESIGN_NAME": "dsd8_top",
+  "VERILOG_FILES": [
+    "dir::../../src/dsd8.v",
+    "dir::../../src/uart_stub.v"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 40.0,
+  "FP_CORE_UTIL": 30,
+  "PL_TARGET_DENSITY_PCT": 38,
+  "SYNTH_BLACKBOX_MODULES": ["uart"]
+}
