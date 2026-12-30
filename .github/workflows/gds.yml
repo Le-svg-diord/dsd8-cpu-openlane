@@ -10,33 +10,33 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Verify design files
+      - name: Verify repo files
         run: |
-          ls -la src openlane/dsd8_top
-          cat openlane/dsd8_top/config.json
+          ls -la
+          cat config.json
 
-      - name: Check Docker & available space
+      - name: Check Docker & space
         run: |
           docker --version
           df -h
 
       - name: Run OpenLane 2 (Docker)
         run: |
-          mkdir -p openlane/dsd8_top/runs/ci_run
+          mkdir -p runs/ci_run
           docker run --rm \
             -v "$(pwd)":/work \
             -w /work \
             ghcr.io/efabless/openlane2:latest \
-            openlane openlane/dsd8_top/config.json \
+            openlane config.json \
             --run-tag ci_run \
             --pdk sky130A || true
 
-      - name: Upload whatever outputs were generated
+      - name: Upload outputs
         uses: actions/upload-artifact@v4
         if: always()
         with:
           name: dsd8_top-gds
           path: |
-            openlane/dsd8_top/runs/**/results/final/gds/*.gds
-            openlane/dsd8_top/runs/**/results/final/metrics.json
-            openlane/dsd8_top/runs/**/reports/**
+            runs/**/results/final/gds/*.gds
+            runs/**/results/final/metrics.json
+            runs/**/reports/**
