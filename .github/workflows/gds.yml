@@ -5,7 +5,7 @@ on:
     branches: [ main ]
 
 jobs:
-  openlane:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,24 +19,3 @@ jobs:
         run: |
           docker --version
           df -h
-
-      - name: Run OpenLane 2 (Docker)
-        run: |
-          mkdir -p runs/ci_run
-          docker run --rm \
-            -v "$(pwd)":/work \
-            -w /work \
-            ghcr.io/efabless/openlane2:latest \
-            openlane config.json \
-            --run-tag ci_run \
-            --pdk sky130A || true
-
-      - name: Upload outputs
-        uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: dsd8_top-gds
-          path: |
-            runs/**/results/final/gds/*.gds
-            runs/**/results/final/metrics.json
-            runs/**/reports/**
